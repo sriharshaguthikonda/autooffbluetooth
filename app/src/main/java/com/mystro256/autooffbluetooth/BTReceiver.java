@@ -5,28 +5,37 @@ import android.bluetooth.BluetoothProfile;
 import android.content.BroadcastReceiver;
 import android.content.Context;
 import android.content.Intent;
+import android.content.SharedPreferences;
+import android.os.Handler;
+import androidx.core.os.HandlerCompat;
+import android.os.Looper;
 
 public class BTReceiver extends BroadcastReceiver {
 
-    // "OnReceive" is an abstract function called when there's BT activity
-    // or state change; we can use this to try to catch a disconnection. When
-    // called, if no devices are connected then we can disable BT.
-    // See AndroidManifest.xml for the intent triggers.
+    private static final String PREFS_NAME = "AutoOffPrefs";
+    private static final String KEY_DELAY = "delaySeconds";
+
     @Override
     public void onReceive(Context context, Intent intent) {
-        // Check if BT adapter is valid and hasn't already been disabled
-        if (BluetoothAdapter.getDefaultAdapter() != null && BluetoothAdapter.getDefaultAdapter().isEnabled()) {
+        BluetoothAdapter bluetoothAdapter = BluetoothAdapter.getDefaultAdapter();
+        if (bluetoothAdapter != null && bluetoothAdapter.isEnabled()) {
             int[] profiles = {BluetoothProfile.A2DP, BluetoothProfile.HEADSET, BluetoothProfile.HEALTH};
             for (int profileId : profiles) {
-                // If any device is connected, return to avoid disabling BT
-                if (BluetoothAdapter.getDefaultAdapter().getProfileConnectionState(profileId) ==
-                        BluetoothProfile.STATE_CONNECTED) {
-                        return;
+                if (bluetoothAdapter.getProfileConnectionState(profileId) == BluetoothProfile.STATE_CONNECTED) {
+                    return; // Exit if any device is connected
                 }
             }
-            // This point should only be reacted if nothing is connected
-            BluetoothAdapter.getDefaultAdapter().disable();
+            // No devices connected, disable Bluetooth after a delay
+            SharedPreferences prefs = context.getSharedPreferences(PREFS_NAME, Context.MODE_PRIVATE);
+            int delaySeconds = prefs.getInt(KEY_DELAY, 2); // Default to 2 seconds
+            long delayMs = delaySeconds * 1000L; // Convert to milliseconds
+
+            Handler handler = HandlerCompat.createAsync(Looper.getMainLooper());
+            handler.postDelayed(() -> {
+                if (bluetoothAdapter.isEnabled()) { // Double-check before disabling
+                    bluetoothAdapter.disable();
+                }
+            }, delayMs);
         }
     }
-
 }

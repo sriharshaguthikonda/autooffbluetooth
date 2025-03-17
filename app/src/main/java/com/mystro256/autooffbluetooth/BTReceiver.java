@@ -15,7 +15,7 @@ public class BTReceiver extends BroadcastReceiver {
 
     @Override
     public void onReceive(Context context, Intent intent) {
-        BluetoothAdapter bluetoothAdapter = BluetoothAdapter.getDefaultAdapter();
+        final BluetoothAdapter bluetoothAdapter = BluetoothAdapter.getDefaultAdapter(); // Added 'final'
         if (bluetoothAdapter != null && bluetoothAdapter.isEnabled()) {
             int[] profiles = {BluetoothProfile.A2DP, BluetoothProfile.HEADSET, BluetoothProfile.HEALTH};
             for (int profileId : profiles) {

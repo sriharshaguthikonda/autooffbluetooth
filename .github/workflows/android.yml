@@ -2,9 +2,9 @@ name: Android CI
 
 on:
   push:
-    branches: [ "delay" ]
+    branches: [ "master" ]
   pull_request:
-    branches: [ "delay" ]
+    branches: [ "master" ]
 
 jobs:
   build:

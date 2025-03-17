@@ -7,8 +7,6 @@ import android.content.Context;
 import android.content.Intent;
 import android.content.SharedPreferences;
 import android.os.Handler;
-import androidx.core.os.HandlerCompat;
-import android.os.Looper;
 
 public class BTReceiver extends BroadcastReceiver {
 
@@ -22,18 +20,20 @@ public class BTReceiver extends BroadcastReceiver {
             int[] profiles = {BluetoothProfile.A2DP, BluetoothProfile.HEADSET, BluetoothProfile.HEALTH};
             for (int profileId : profiles) {
                 if (bluetoothAdapter.getProfileConnectionState(profileId) == BluetoothProfile.STATE_CONNECTED) {
-                    return; // Exit if any device is connected
+                    return;
                 }
             }
-            // No devices connected, disable Bluetooth after a delay
             SharedPreferences prefs = context.getSharedPreferences(PREFS_NAME, Context.MODE_PRIVATE);
-            int delaySeconds = prefs.getInt(KEY_DELAY, 2); // Default to 2 seconds
-            long delayMs = delaySeconds * 1000L; // Convert to milliseconds
+            int delaySeconds = prefs.getInt(KEY_DELAY, 2);
+            long delayMs = delaySeconds * 1000L;
 
-            Handler handler = HandlerCompat.createAsync(Looper.getMainLooper());
-            handler.postDelayed(() -> {
-                if (bluetoothAdapter.isEnabled()) { // Double-check before disabling
-                    bluetoothAdapter.disable();
+            Handler handler = new Handler();
+            handler.postDelayed(new Runnable() {
+                @Override
+                public void run() {
+                    if (bluetoothAdapter.isEnabled()) {
+                        bluetoothAdapter.disable();
+                    }
                 }
             }, delayMs);
         }

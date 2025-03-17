@@ -34,7 +34,12 @@ public class MainActivity extends AppCompatActivity {
         delayInput.setText(String.valueOf(savedDelay));
 
         // Set delay button
-        setDelayButton.setOnClickListener(v -> saveDelay());
+        setDelayButton.setOnClickListener(new View.OnClickListener() {
+        @Override
+        public void onClick(View v) {
+            saveDelay();
+        }
+    });
 
         // Battery optimization
         PowerManager powMan = (PowerManager) getSystemService(POWER_SERVICE);

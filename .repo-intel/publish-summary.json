@@ -1,0 +1,25 @@
+﻿{
+    "schemaVersion":  "repo-map-artifact-branch/v1",
+    "repo":  "sriharshaguthikonda/autooffbluetooth",
+    "generatedAt":  "2026-06-01T06:03:55.7310582Z",
+    "source":  "Repo_maps GitHub footprint publish runner",
+    "publishBranch":  "repo-intel-artifacts",
+    "mapCount":  2,
+    "totalBytes":  180733,
+    "maps":  [
+                 {
+                     "name":  "delay",
+                     "ref":  "refs/remotes/origin/delay",
+                     "commit":  "7bc2bfb689c53c58dd065c6bb560a8984e8c2990",
+                     "path":  ".repo-intel/branches/remote-origin/delay__7bc2bfb689c5/repo-map-full.json",
+                     "bytes":  88110
+                 },
+                 {
+                     "name":  "master",
+                     "ref":  "refs/remotes/origin/master",
+                     "commit":  "760329403f5de2cb6e1a5038317ac4eb1307966b",
+                     "path":  ".repo-intel/branches/remote-origin/master__760329403f5d/repo-map-full.json",
+                     "bytes":  85935
+                 }
+             ]
+}
